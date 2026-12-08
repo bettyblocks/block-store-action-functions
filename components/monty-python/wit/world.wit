@@ -1,0 +1,17 @@
+package betty:monty-python@0.1.0;
+
+interface sandbox {
+  record output {
+    /// Display form of the value of the final expression.
+    value: string,
+    /// Everything the script printed.
+    stdout: string,
+  }
+
+  /// Runs Python source in the Monty sandbox.
+  run: func(code: string) -> result<output, string>;
+}
+
+world monty-python {
+  export sandbox;
+}
